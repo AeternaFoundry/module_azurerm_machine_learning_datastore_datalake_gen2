@@ -16,5 +16,15 @@ resource "azurerm_machine_learning_datastore_datalake_gen2" "machine_learning_da
   service_data_identity = each.value.service_data_identity
   tags                  = each.value.tags
   tenant_id             = each.value.tenant_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
