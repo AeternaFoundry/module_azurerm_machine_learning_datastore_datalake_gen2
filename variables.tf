@@ -45,10 +45,34 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.machine_learning_datastore_datalake_gen2s : (
+        (v.client_secret_key_vault_id == null) == (v.client_secret_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both client_secret_key_vault_id and client_secret_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.machine_learning_datastore_datalake_gen2s : (
         can(regex("^[a-zA-Z0-9][a-zA-Z0-9\\-_]{0,254}$", v.name))
       )
     ])
     error_message = "[from validate.DataStoreName: must match ^[a-zA-Z0-9][a-zA-Z0-9\\-_]{0,254}$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.machine_learning_datastore_datalake_gen2s : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.workspace_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.machine_learning_datastore_datalake_gen2s : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.storage_container_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
   }
   validation {
     condition = alltrue([
@@ -80,7 +104,7 @@ EOT
         v.service_data_identity == null || (contains(["None", "WorkspaceSystemAssignedIdentity", "WorkspaceUserAssignedIdentity"], v.service_data_identity))
       )
     ])
-    error_message = "must be one of: None, WorkspaceSystemAssignedIdentity, WorkspaceUserAssignedIdentity"
+    error_message = "must be one of: \"None\", \"WorkspaceSystemAssignedIdentity\", \"WorkspaceUserAssignedIdentity\""
   }
   validation {
     condition = alltrue([
@@ -98,6 +122,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 8 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
