@@ -56,7 +56,7 @@ EOT
         can(regex("^[a-zA-Z0-9][a-zA-Z0-9\\-_]{0,254}$", v.name))
       )
     ])
-    error_message = "[from validate.DataStoreName: must match ^[a-zA-Z0-9][a-zA-Z0-9\\-_]{0,254}$]"
+    error_message = "must be between 1 and 255 characters, and may only include alphanumeric characters and '-'"
   }
   validation {
     condition = alltrue([
@@ -122,6 +122,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
